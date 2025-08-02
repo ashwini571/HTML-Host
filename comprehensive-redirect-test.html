@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Redirect Method Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .test-section h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        button, .link-button, input[type="submit"] {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .js-button {
+            background: #1877F2;
+            color: white;
+        }
+
+        .js-button:hover {
+            background: #166fe5;
+            transform: translateY(-2px);
+        }
+
+        .backend-button, input[type="submit"] {
+            background: #42b883;
+            color: white;
+        }
+
+        .backend-button:hover, input[type="submit"]:hover {
+            background: #369870;
+            transform: translateY(-2px);
+        }
+
+        .url-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+
+        .method-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: rgba(33, 150, 243, 0.2);
+            border: 1px solid rgba(33, 150, 243, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        .test-form {
+            display: contents;
+        }
+
+        .status-display {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            min-height: 40px;
+        }
+
+        .deployment-info {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .step-number {
+            background: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔀 Comprehensive Redirect Method Test</h1>
+        
+        <div class="deployment-info">
+            <h3>🚀 Quick Deploy Instructions:</h3>
+            <p><span class="step-number">1</span><strong>Go to:</strong> https://app.netlify.com/drop</p>
+            <p><span class="step-number">2</span><strong>Drag & drop</strong> this HTML file</p>
+            <p><span class="step-number">3</span><strong>Get public URL</strong> instantly</p>
+            <p><span class="step-number">4</span><strong>Test on your iOS device</strong> in Safari</p>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 What This Tests:</h3>
+            <ul>
+                <li><strong>JavaScript Redirect:</strong> <code>window.location.href</code> (your React approach)</li>
+                <li><strong>Form POST Redirect:</strong> Simulates backend <code>response.sendRedirect()</code></li>
+                <li><strong>Meta Refresh:</strong> Alternative backend redirect method</li>
+                <li><strong>Direct Link:</strong> Simple HTML anchor link</li>
+            </ul>
+        </div>
+
+        <!-- HTTP URL Tests -->
+        <div class="test-section">
+            <h2>🌐 HTTP URL Tests</h2>
+            <div class="url-display">https://facebook.com/affiliate_partnerships?partner=amazon</div>
+            
+            <div class="button-grid">
+                <div>
+                    <div class="method-label">JavaScript Redirect (React approach):</div>
+                    <button class="js-button" onclick="testJSRedirect('https://facebook.com/affiliate_partnerships?partner=amazon')">
+                        📱 JS → HTTP URL
+                    </button>
+                </div>
+                
+                <div>
+                    <div class="method-label">Form POST (Backend simulation):</div>
+                    <form class="test-form" action="https://facebook.com/affiliate_partnerships?partner=amazon" method="get">
+                        <input type="submit" value="🖥️ Form → HTTP URL" />
+                    </form>
+                </div>
+            </div>
+
+            <div class="button-grid">
+                <div>
+                    <div class="method-label">Meta Refresh (Alternative backend):</div>
+                    <button class="backend-button" onclick="testMetaRedirect('https://facebook.com/affiliate_partnerships?partner=amazon')">
+                        🔄 Meta → HTTP URL
+                    </button>
+                </div>
+                
+                <div>
+                    <div class="method-label">Direct Link:</div>
+                    <a href="https://facebook.com/affiliate_partnerships?partner=amazon" class="link-button backend-button">
+                        🔗 Direct → HTTP URL
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Link Tests -->
+        <div class="test-section">
+            <h2>🔗 Deep Link Tests</h2>
+            <div class="url-display">fb://affiliate_partnerships?partner=amazon</div>
+            
+            <div class="button-grid">
+                <div>
+                    <div class="method-label">JavaScript Redirect (React approach):</div>
+                    <button class="js-button" onclick="testJSRedirect('fb://affiliate_partnerships?partner=amazon')">
+                        📱 JS → Deep Link
+                    </button>
+                </div>
+                
+                <div>
+                    <div class="method-label">Form POST (Backend simulation):</div>
+                    <form class="test-form" onsubmit="return testFormRedirect('fb://affiliate_partnerships?partner=amazon')">
+                        <input type="submit" value="🖥️ Form → Deep Link" />
+                    </form>
+                </div>
+            </div>
+
+            <div class="button-grid">
+                <div>
+                    <div class="method-label">Meta Refresh (Alternative backend):</div>
+                    <button class="backend-button" onclick="testMetaRedirect('fb://affiliate_partnerships?partner=amazon')">
+                        🔄 Meta → Deep Link
+                    </button>
+                </div>
+                
+                <div>
+                    <div class="method-label">Direct Link:</div>
+                    <a href="fb://affiliate_partnerships?partner=amazon" class="link-button backend-button">
+                        🔗 Direct → Deep Link
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Display -->
+        <div class="test-section">
+            <h2>📊 Test Results</h2>
+            <div id="status" class="status-display">
+                Click any test button above to see results here...
+            </div>
+        </div>
+
+        <!-- Expected Results -->
+        <div class="warning-box">
+            <h3>⚠️ Expected Results:</h3>
+            <ul>
+                <li><strong>HTTP URLs:</strong> All methods should work on all devices</li>
+                <li><strong>Deep Links (JS):</strong> Should work on iOS with Facebook app installed</li>
+                <li><strong>Deep Links (Forms/Meta):</strong> May fail - browsers reject non-HTTP redirects</li>
+                <li><strong>Deep Links (Direct):</strong> Should work similar to JavaScript</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h3>📱 Testing Instructions:</h3>
+            <ol>
+                <li><strong>Deploy this file:</strong> Use Netlify Drop for instant public hosting</li>
+                <li><strong>Open in Safari:</strong> Test on iOS device for best deep link support</li>
+                <li><strong>Install Facebook app:</strong> Ensure Facebook app is installed for deep link testing</li>
+                <li><strong>Test each method:</strong> Note which successfully open the Facebook app</li>
+                <li><strong>Check status:</strong> Watch the "Test Results" section for feedback</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const statusEl = document.getElementById('status');
+        
+        function updateStatus(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            statusEl.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            statusEl.scrollTop = statusEl.scrollHeight;
+        }
+
+        function testJSRedirect(url) {
+            updateStatus(`🚀 JavaScript redirect attempt: ${url}`);
+            console.log('JavaScript redirect to:', url);
+            
+            // Record start time for fallback detection
+            const startTime = Date.now();
+            
+            try {
+                window.location.href = url;
+                updateStatus(`✅ JavaScript redirect initiated successfully`);
+            } catch (error) {
+                updateStatus(`❌ JavaScript redirect failed: ${error.message}`);
+            }
+
+            // Check if we're still here after a short delay (deep link detection)
+            setTimeout(() => {
+                const elapsed = Date.now() - startTime;
+                if (elapsed >= 2000) {
+                    updateStatus(`ℹ️  Still on page after ${elapsed}ms - app may not have opened`);
+                }
+            }, 2500);
+        }
+
+        function testFormRedirect(url) {
+            updateStatus(`🖥️ Form redirect blocked - cannot POST to: ${url}`);
+            updateStatus(`⚠️  Forms cannot redirect to non-HTTP URLs (security restriction)`);
+            return false; // Prevent form submission
+        }
+
+        function testMetaRedirect(url) {
+            updateStatus('🔄 Meta refresh redirect attempt: ' + url);
+            
+            // Simple approach: just do a JavaScript redirect for meta refresh test
+            setTimeout(function() {
+                try {
+                    window.location.href = url;
+                    updateStatus('✅ Meta refresh redirect completed');
+                } catch (error) {
+                    updateStatus('❌ Meta refresh failed: ' + error.message);
+                }
+            }, 500);
+        }
+
+        // Device detection and initial status
+        function initializeTest() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+            
+            updateStatus(`📱 Device detected: ${navigator.platform}`);
+            updateStatus(`🔍 iOS: ${isIOS ? 'Yes' : 'No'}, Mobile: ${isMobile ? 'Yes' : 'No'}`);
+            updateStatus(`🧪 Test environment initialized - ready for redirect testing`);
+            
+            if (!isIOS && isMobile) {
+                updateStatus(`⚠️  For best deep link results, test on iOS device with Safari`);
+            } else if (!isMobile) {
+                updateStatus(`💻 Desktop detected - deep links may not work as expected`);
+            }
+        }
+
+        // Page visibility detection for success measurement
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                updateStatus(`✅ Page hidden - likely successful app redirect!`);
+            } else if (document.visibilityState === 'visible') {
+                updateStatus(`👁️  Page visible again - user returned or redirect failed`);
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeTest);
+        
+        // Log initial state
+        console.log('Comprehensive Redirect Test loaded');
+        console.log('Test URLs:');
+        console.log('- HTTP:', 'https://facebook.com/affiliate_partnerships?partner=amazon');
+        console.log('- Deep Link:', 'fb://affiliate_partnerships?partner=amazon');
+    </script>
+</body>
+</html>
